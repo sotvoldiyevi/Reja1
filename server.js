@@ -8,11 +8,11 @@ const connectionString = "mongodb+srv://sotvoldiyevilyosbek_db_user:EFKXjC4HRZ9d
 mongodb.connect(connectionString, {
   userNewUrlParser: true,
    useUnifiedTopology: true,
-}, (err, data) => {
+}, (err, client) => {
    if (err) console.log("ERROR on connection MongoDB");
   else {
     console.log("ERROR connection succeed")
-    module.exports = data;
+    module.exports = client;
     const app = require("./app");
     const server = http.createServer(app);
     let PORT = 3003;

@@ -1,3 +1,6 @@
+// B-TASK
+
+
 // A-TASK:
 
 // Harf sifatida kiritilgan birinchi parametr,

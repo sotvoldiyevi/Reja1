@@ -1,3 +1,5 @@
+// const { response } = require("../app");
+
 console.log("FrontEnd JS ishga tushdi");
 function itemTemplate(item) {
   return `<li
@@ -35,6 +37,40 @@ axios
     createField.focus();
   })
   .catch((err) => {
-    console.log("Iltimos qayta harakat qiling!")
+    console.log("Iltimos qayta harakat qiling!");
   });
 })
+
+document.addEventListener("click", function (i) {
+  // Delete operatsiyalari
+console.log(i.target);
+if(i.target.classList.contains("delete-me")) {
+  if(confirm("Aniq ochirmoqchimisz?")) {
+    axios.post("/delete-item", { id: i.target.getAttribute("data-id") })
+    .then((response) => {
+      console.log(response.data);
+      i.target.parentElement.parentElement.remove();
+    })
+    .catch((err) => {
+       console.log("Iltimos qayta harakat qiling!");
+    });
+  }
+}
+
+  // if(i.target.classList.contains("delete-me")) {
+  //   if(confirm("Aniq ochirmoqchimisz?")) {
+  //     alert("Yes deb javob berildi");
+  //   } else {
+  //     alert("No deb javob berildi");
+  //   }
+  // }
+  // if(i.target.classList.contains("delete-me")) {
+  //   alert("Siz delete tugmasini bosdingiz");
+  // }
+
+
+  // Edite operatsiyalari
+  if(i.target.classList.contains("edit-me")) {
+    alert("siz edit tugmasini bosdingiz");
+  }
+});

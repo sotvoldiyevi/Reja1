@@ -69,8 +69,28 @@ if(i.target.classList.contains("delete-me")) {
   // }
 
 
-  // Edite operatsiyalari
-  if(i.target.classList.contains("edit-me")) {
-    alert("siz edit tugmasini bosdingiz");
+  // edit operatsiyalari
+if (i.target.classList.contains("edit-me")) {
+   let userInput = prompt("Ozgartirish kiriting", i.target.parentElement.parentElement.querySelector(".item-text").innerHTML
+  );
+   if(userInput) {
+    axios.post("/edit-item", {id: i.target.getAttribute("data-id"), new_input: userInput,
+    })
+    .then((response) => {
+      console.log(response.data);
+      i.target.parentElement.parentElement.querySelector(".item-text").innerHTML = userInput; 
+    }).catch((err) => {
+      console.log("Iltimos qayta harakat qiling!");
+    })
+    // console.log(userInput); 
+   }
   }
+});
+
+document.getElementById("clean-all").addEventListener("click", function (){
+  axios.post("/delete-all", {delete_all: true }).then(response => {
+    // console.log(response.data);
+    alert(response.data.state);
+    document.location.reload();
+  })
 });

@@ -69,20 +69,13 @@ app.post("/delete-item", (req, res) => {
   // res.end("done");
 });
 
-
-app.post("/delete-all", (req, res) => {
-  if (req.body.delete_all) {
-    db.collection("plans").deleteMany({}, function (err, data) {
-      if (err) {
-        console.log(err);
-        return res.json({ state: "error" });
-      }
-
-      res.json({ state: "hamma rejalar ochirildi" });
+app.post("/delete-all", (req,res) => {
+  if(req.body.delete_all) {
+    db.collection("plans").deleteMany(function () {
+      res.json({state: "hamma rejalar ochirildi"});
     });
   }
-});
-
+})
 
 app.post("/edit-item", (req, res) => {
   const data = req.body;

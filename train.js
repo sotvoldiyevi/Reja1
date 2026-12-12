@@ -1,3 +1,20 @@
+/** TASK D
+
+Ikkita parametra ega function tuzing, va functioning berilgan birinchi va ikkinchi parametr qiymatlari o'zaro to'liq mos kelsa true qiymat qaytarsin.
+
+Masalan: checkContent("mitgroup", "gmtiprou") return true
+  function checkContent(string1, string2) {
+	const sortedString1 = string1.split('').sort().join('')
+	// console.log(sortedString1)
+	const sortedString2 = string2.split('').sort().join('')
+	// console.log(sortedString2)
+	if (sortedString1 === sortedString2) return true
+	else return false
+}
+
+const checking = checkContent('mitgroup', 'gmtiprou')
+console.log(checking */
+
 /**TASK-C
 
 Shop nomli class tuzing, va bu class 3 xill parametr qabul qilsin.

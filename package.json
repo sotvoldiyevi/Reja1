@@ -1,6 +1,9 @@
 {
   "name": "reja",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=16.9.0"
+  },
   "description": "bu bizning birinchi loyihamiz",
   "main": "server.js",
   "scripts": {
